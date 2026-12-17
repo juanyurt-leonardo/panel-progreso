@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Progreso - Introducción a la IA | Educación IT</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-info">
+        <span class="badge-inst">Educación IT</span>
+        <h1>Introducción a la IA</h1>
+        <p class="subtitle">
+          <strong>Instructora:</strong> Silvia Ríos &nbsp;|&nbsp;
+          <strong>Duración:</strong> 2 meses (Lunes y Miércoles de 20:00 a 22:00 hs)
+        </p>
+        <p class="rules-info">
+          <strong>Reglas de aprobación:</strong> &ge; 60% Módulos (6/10) y &ge; 65% Asistencia (11/16 clases) &nbsp;|&nbsp;
+          50% En recuperación &nbsp;|&nbsp; &le; 40% Desaprobado
+        </p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-primary" onclick="openAddModal()">Agregar Alumno</button>
+        <label class="btn btn-indigo" for="excelInput">Importar Excel/CSV</label>
+        <input type="file" id="excelInput" accept=".xlsx,.xls,.csv" hidden onchange="importExcel(event)" />
+        <button class="btn btn-teal" onclick="downloadTemplate()">Plantilla Excel</button>
+        <button class="btn btn-emerald" onclick="exportExcel()">Exportar Reporte</button>
+      </div>
+    </header>
+
+    <section class="dashboard-grid">
+      <div class="card stats-card">
+        <h3>Resumen del Curso</h3>
+        <div class="kpi-row">
+          <div class="kpi"><span id="kpiTotal">0</span><small>Total</small></div>
+          <div class="kpi kpi-green"><span id="kpiApproved">0</span><small>Aprobados</small></div>
+          <div class="kpi kpi-amber"><span id="kpiRecovery">0</span><small>Recuperación</small></div>
+          <div class="kpi kpi-red"><span id="kpiFailed">0</span><small>Desaprobados</small></div>
+          <div class="kpi kpi-blue"><span id="kpiProgress">0</span><small>En progreso</small></div>
+        </div>
+        <h4>Distribución de Estados (%)</h4>
+        <div id="statusChart" class="bar-chart"></div>
+      </div>
+
+      <div class="card chart-card">
+        <h3>Avance Promedio por Módulo (%)</h3>
+        <div id="modulesChart" class="bar-chart modules-bars"></div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Buscar alumno por nombre o documento..."
+        oninput="renderStudents()"
+      />
+      <div class="filters" id="filterButtons">
+        <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">Todos</button>
+        <button class="filter-btn" data-filter="aprobado" onclick="setFilter('aprobado', this)">Aprobados</button>
+        <button class="filter-btn" data-filter="progreso" onclick="setFilter('progreso', this)">En progreso</button>
+        <button class="filter-btn" data-filter="recuperacion" onclick="setFilter('recuperacion', this)">En recuperación</button>
+        <button class="filter-btn" data-filter="desaprobado" onclick="setFilter('desaprobado', this)">Desaprobados</button>
+      </div>
+    </section>
+
+    <main id="studentsList" class="students-list"></main>
+  </div>
+
+  <div id="addModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Nuevo Alumno</h2>
+      <form onsubmit="addStudent(event)">
+        <label>Nombre y Apellido *</label>
+        <input type="text" id="newName" required placeholder="Ej: Ana García" />
+        <label>Documento (DNI) *</label>
+        <input type="text" id="newDoc" required placeholder="Ej: 38456123" />
+        <label>Email</label>
+        <input type="email" id="newEmail" placeholder="ana@email.com" />
+        <label>Observaciones iniciales</label>
+        <textarea id="newNotes" rows="2" placeholder="Notas opcionales..."></textarea>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-gray" onclick="closeAddModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Alumno</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
